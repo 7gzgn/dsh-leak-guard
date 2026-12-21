@@ -89,7 +89,7 @@ if (!result.ok) {
 
 - **声明范围：`>=0.2.0-rc.2 <0.3.0-0`** —— 覆盖整个 0.2 线（含 0.2.0 正式版）。
 - **下限是我实际验证过的版本，上限是下一个大版本**。没验证过的大版本不声称兼容，也不拿你的环境去赌。
-- **运行时还会主动降级**：拿不到 `@deepseek-ai/dsh-tools` 的 `defineTool`，就退化成恒等函数；`ctx.systemPrompt` 不存在，就跳过公告段。也就是说 —— 即使宿主 API 有出入，这个插件也**不会把你整个 DSH 拖崩**，它只会少一项能力。
+- **工具定义直接写成标准 JSON Schema，不依赖运行时 import**：`parameters` / `output.schema` 都是宿主 `tools.register()` 直接投影给模型的 JSON Schema（0.1.2 起；旧版靠 `defineTool` 的 DSL 字段表，在 profile 里 import 不到 `@deepseek-ai/dsh-tools` 时会静默退化成非法 schema，导致整轮请求 400，见 issue #1）。`ctx.systemPrompt` 不存在就跳过公告段。
 
 ## License
 

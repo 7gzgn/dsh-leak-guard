@@ -1,6 +1,6 @@
 {
   "name": "dsh-leak-guard",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "发布前凭据审计：扫描工作区里有没有 API key / token / 私钥 / 数据库连接串 / 明文密码，别让它们跟着 commit 一起出去。零依赖、纯本地、不上传，发现结果脱敏后再返回。",
   "type": "module",
   "main": "lib/index.js",
@@ -36,7 +36,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node test/smoke.mjs"
+    "test": "node test/smoke.mjs && node test/schema.mjs"
   },
   "publishConfig": {
     "access": "public"
@@ -54,7 +54,8 @@
     "compatibility": {
       "dshReleases": {
         "0.2.0-rc.2": "compatible",
-        "0.2.1-rc.2": "compatible"
+        "0.2.1-rc.2": "compatible",
+        "0.2.2-rc.5": "compatible"
       }
     },
     "bundle": {
